@@ -1,0 +1,16 @@
+# eval-notify settings, read by lib/config.sh.
+# Only flat sections with string or integer values are supported.
+
+[notify]
+# auto picks notify-send, then osascript, then terminal.
+backend = "auto"
+urgency = "normal"
+timeout_seconds = 8
+
+[run]
+# Number of trailing metric lines kept in the notification body.
+summary_lines = 3
+
+[paths]
+# Where eval-done looks for archived run logs by default.
+log_dir = "~/.local/state/eval-notify"
