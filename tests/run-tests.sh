@@ -56,6 +56,18 @@ case "$dry" in
   *) fail=$((fail + 1)); printf 'FAIL summary line\n%s\n' "$dry" ;;
 esac
 
+interrupted="$("$ROOT_DIR/bin/eval-done" --config "$tmp_dir/sample.toml" --log "$tmp_dir/run.log" --status 130 --dry-run)"
+case "$interrupted" in
+  *"status: interrupted"*) pass=$((pass + 1)) ;;
+  *) fail=$((fail + 1)); printf 'FAIL interrupted status line\n%s\n' "$interrupted" ;;
+esac
+
+failed="$("$ROOT_DIR/bin/eval-done" --config "$tmp_dir/sample.toml" --log "$tmp_dir/run.log" --status 7 --dry-run)"
+case "$failed" in
+  *"status: failed (7)"*) pass=$((pass + 1)) ;;
+  *) fail=$((fail + 1)); printf 'FAIL failed status line\n%s\n' "$failed" ;;
+esac
+
 "$ROOT_DIR/bin/eval-done" --config "$tmp_dir/sample.toml" --log "$tmp_dir/missing.log" --dry-run >/dev/null 2>&1
 check "missing log exit code" "3" "$?"
 
